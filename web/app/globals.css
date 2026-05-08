@@ -1,0 +1,257 @@
+@import "@xyflow/react/dist/style.css";
+
+:root {
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --ink: #111827;
+  --muted: #6b7280;
+  --line: #d8dee6;
+  --blue: #2563eb;
+  --red: #dc2626;
+  --green: #16803c;
+  --grey: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) 360px;
+  min-height: 100vh;
+}
+
+.sidebar,
+.detail-panel {
+  background: var(--panel);
+  border-color: var(--line);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.sidebar {
+  border-right: 1px solid var(--line);
+}
+
+.detail-panel {
+  border-left: 1px solid var(--line);
+}
+
+.brand {
+  margin: 0 0 18px;
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.section-title {
+  margin: 22px 0 10px;
+  font-size: 15px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.form-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.field input,
+.search {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.primary-button {
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 14px;
+  color: #fff;
+  background: var(--blue);
+  font-weight: 700;
+}
+
+.secondary-button {
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  padding: 10px 14px;
+  color: var(--red);
+  background: #fff;
+  font-weight: 700;
+}
+
+.primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.scan-list {
+  display: grid;
+  gap: 8px;
+}
+
+.scan-item {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  padding: 10px;
+  text-align: left;
+}
+
+.scan-item.active {
+  border-color: var(--blue);
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+
+.scan-item strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.canvas-area {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.toolbar .search {
+  max-width: 440px;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.graph-wrap {
+  min-height: 0;
+  height: 100%;
+}
+
+.host-node {
+  min-width: 150px;
+  border: 2px solid var(--grey);
+  border-radius: 8px;
+  background: #fff;
+  padding: 9px 11px;
+  box-shadow: 0 3px 10px rgba(17, 24, 39, 0.12);
+}
+
+.host-node.risky {
+  border-color: var(--red);
+}
+
+.host-node.clean {
+  border-color: var(--green);
+}
+
+.host-node.unknown {
+  border-color: var(--grey);
+}
+
+.host-node-title {
+  font-weight: 700;
+}
+
+.port-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.port-table th,
+.port-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 4px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 13px;
+}
+
+.empty-state,
+.error-state {
+  padding: 16px;
+  color: var(--muted);
+}
+
+.error-state {
+  color: var(--red);
+}
+
+@media (max-width: 1100px) {
+  .app-shell {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .detail-panel {
+    position: fixed;
+    inset: auto 16px 16px 16px;
+    max-height: 45vh;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(17, 24, 39, 0.2);
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 70vh;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

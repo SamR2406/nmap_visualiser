@@ -1,0 +1,11 @@
+web/node_modules/
+web/.next/
+api/app/__pycache__/
+api/data/
+.agents/
+.codex/
+.git-local/
+*.pyc
+*.sqlite3
+*.db
+.DS_Store
